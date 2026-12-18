@@ -1,1 +1,252 @@
-My English Journey 
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My English Journey</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5fa;color:#18314c;font-family:Arial,sans-serif}
+header{background:#142c46;color:white;text-align:center;padding:25px}
+header h1{color:#f3ca72;direction:ltr}
+main{max-width:750px;margin:auto;padding:14px}
+nav{display:flex;gap:6px;overflow:auto;padding:12px 0}
+button{border:0;border-radius:10px;padding:12px;background:#e3ebf4;color:#18314c;font-weight:bold;cursor:pointer}
+nav button.active,.primary{background:#142c46;color:white}
+.page{display:none}.page.active{display:block}
+.card{background:white;padding:17px;border-radius:15px;margin:12px 0;box-shadow:0 2px 8px #0001}
+.stat{font-size:28px;font-weight:bold;color:#245b88}
+.english{direction:ltr;text-align:left;background:#f1f5fa;padding:14px;border-radius:10px;line-height:1.8}
+.task{display:flex;gap:10px;padding:12px;border-bottom:1px solid #eee}
+input[type=text]{padding:12px;width:100%;border:1px solid #ddd;border-radius:9px;margin:7px 0}
+.timer{font-size:48px;text-align:center;direction:ltr;font-weight:bold}
+.small{color:#778596;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>My English Journey 🚀</h1>
+<p>رحلتك لتعلم الإنجليزية</p>
+<p>إنجازك اليومي: <b id="progress">0%</b></p>
+</header>
+<main>
+<nav>
+<button class="active" onclick="openTab('home',this)">الرئيسية</button>
+<button onclick="openTab('plan',this)">خطتي</button>
+<button onclick="openTab('stories',this)">القصص</button>
+<button onclick="openTab('words',this)">الكلمات</button>
+<button onclick="openTab('timer',this)">المؤقت</button>
+<button onclick="openTab('quiz',this)">الاختبار</button>
+</nav>
+
+<section id="home" class="page active">
+<div class="card">
+<h2>أهلاً بك! 👋</h2>
+<p>كل يوم خطوة جديدة نحو إتقان الإنجليزية.</p>
+<div class="stat" id="completed">0 / 4</div>
+<p class="small">المهام المكتملة اليوم</p>
+</div>
+<div class="card">
+<h3>إنجازاتك</h3>
+<p>الكلمات: <b id="wordCount">0</b></p>
+<p>وقت الدراسة: <b id="minutes">0</b> دقيقة</p>
+</div>
+<div class="card">
+<h3>نصيحة اليوم 💡</h3>
+<p>تعلم خمس كلمات واستخدم كل كلمة في جملة.</p>
+</div>
+</section>
+
+<section id="plan" class="page">
+<h2>خطة اليوم</h2>
+<div class="card" id="tasks"></div>
+</section>
+
+<section id="stories" class="page">
+<h2>قصص إنجليزية 📚</h2>
+<div class="card">
+<h3>A New Friend</h3>
+<div class="english">Tom is a new student. He feels nervous. Sam says, "Hello! Would you like to sit with me?" Tom smiles. They become good friends.</div>
+<button onclick="translation('t1')">الترجمة العربية</button>
+<p id="t1" hidden>توم طالب جديد ويشعر بالتوتر. يقول سام: مرحباً، هل ترغب في الجلوس معي؟ يبتسم توم ويصبحان صديقين.</p>
+<p class="small">Student = طالب | Friend = صديق | Nervous = متوتر</p>
+</div>
+<div class="card">
+<h3>The Little Cat</h3>
+<div class="english">Sara sees a small cat in the garden. The cat is hungry. Sara gives it some milk. The cat is happy and plays with her.</div>
+<button onclick="translation('t2')">الترجمة العربية</button>
+<p id="t2" hidden>ترى سارة قطة صغيرة في الحديقة. القطة جائعة. تعطيها سارة بعض الحليب. تفرح القطة وتلعب معها.</p>
+<p class="small">Garden = حديقة | Hungry = جائع | Milk = حليب</p>
+</div>
+<div class="card">
+<h3>My Daily Routine</h3>
+<div class="english">I wake up at seven every morning. I eat breakfast and go to work. In the evening, I read a book and learn English.</div>
+<button onclick="translation('t3')">الترجمة العربية</button>
+<p id="t3" hidden>أستيقظ الساعة السابعة كل صباح. أتناول الإفطار وأذهب للعمل. في المساء أقرأ كتاباً وأتعلم الإنجليزية.</p>
+<p class="small">Morning = صباح | Evening = مساء | Learn = يتعلم</p>
+</div>
+</section>
+
+<section id="words" class="page">
+<h2>دفتر الكلمات 📝</h2>
+<div class="card">
+<input type="text" id="word" placeholder="English word" dir="ltr">
+<input type="text" id="meaning" placeholder="المعنى بالعربية">
+<button class="primary" onclick="addWord()">إضافة كلمة</button>
+</div>
+<div id="wordList"></div>
+</section>
+
+<section id="timer" class="page">
+<h2>مؤقت الدراسة ⏱️</h2>
+<div class="card">
+<div class="timer" id="clock">25:00</div>
+<button class="primary" onclick="startTimer()">ابدأ</button>
+<button onclick="pauseTimer()">إيقاف</button>
+<button onclick="resetTimer()">إعادة</button>
+<p class="small">جلسة تركيز مدتها 25 دقيقة</p>
+</div>
+</section>
+
+<section id="quiz" class="page">
+<h2>اختبر نفسك 🧠</h2>
+<div class="card">
+<h3 id="question"></h3>
+<div id="answers"></div>
+<p id="feedback"></p>
+<button class="primary" onclick="nextQuestion()">السؤال التالي</button>
+</div>
+</section>
+</main>
+
+<script>
+let data={};
+try{data=JSON.parse(localStorage.getItem('myJourney')||'{}')}catch(e){}
+data.days=data.days||{};
+data.words=data.words||[];
+let today=new Date().toLocaleDateString('en-CA');
+if(!data.days[today])data.days[today]={tasks:[false,false,false,false],minutes:0};
+let d=data.days[today];
+
+let labels=['حفظ 5 كلمات جديدة','قراءة قصة إنجليزية','الاستماع 10 دقائق','مراجعة الكلمات والنطق'];
+
+function save(){
+localStorage.setItem('myJourney',JSON.stringify(data));
+render();
+}
+
+function render(){
+let n=d.tasks.filter(Boolean).length;
+document.getElementById('completed').textContent=n+' / 4';
+document.getElementById('progress').textContent=Math.round(n*25)+'%';
+document.getElementById('minutes').textContent=d.minutes;
+document.getElementById('wordCount').textContent=data.words.length;
+document.getElementById('tasks').innerHTML=labels.map((x,i)=>
+'<label class="task"><input type="checkbox" '+(d.tasks[i]?'checked':'')+' onchange="d.tasks['+i+']=this.checked;save()">'+x+'</label>'
+).join('');
+document.getElementById('wordList').innerHTML=data.words.map((x,i)=>
+'<div class="card"><b dir="ltr">'+safe(x.w)+'</b><p>'+safe(x.m)+'</p><button onclick="deleteWord('+i+')">حذف</button></div>'
+).join('');
+}
+
+function safe(s){
+return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function openTab(id,b){
+document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+b.classList.add('active');
+}
+
+function translation(id){
+let p=document.getElementById(id);
+p.hidden=!p.hidden;
+}
+
+function addWord(){
+let w=document.getElementById('word').value.trim();
+let m=document.getElementById('meaning').value.trim();
+if(!w||!m){alert('اكتب الكلمة ومعناها');return}
+data.words.push({w,m});
+document.getElementById('word').value='';
+document.getElementById('meaning').value='';
+save();
+}
+
+function deleteWord(i){
+data.words.splice(i,1);
+save();
+}
+
+let seconds=1500,interval=null;
+function showClock(){
+document.getElementById('clock').textContent=
+String(Math.floor(seconds/60)).padStart(2,'0')+':'+
+String(seconds%60).padStart(2,'0');
+}
+
+function startTimer(){
+if(interval)return;
+interval=setInterval(()=>{
+seconds--;
+showClock();
+if(seconds<=0){
+pauseTimer();
+d.minutes+=25;
+seconds=1500;
+showClock();
+save();
+alert('رائع! أكملت جلسة 25 دقيقة 🎉');
+}
+},1000);
+}
+
+function pauseTimer(){
+clearInterval(interval);
+interval=null;
+}
+
+function resetTimer(){
+pauseTimer();
+seconds=1500;
+showClock();
+}
+
+const questions=[
+['What does Happy mean?',['سعيد','حزين','غاضب'],0],
+['What is the plural of Book?',['Book','Books','Booking'],1],
+['Choose the correct sentence',['She go to school','She goes to school','She going school'],1],
+['Opposite of Easy?',['Difficult','Small','Early'],0],
+['Water means?',['ماء','طعام','هواء'],0]
+];
+
+let q=0;
+function showQuestion(){
+let item=questions[q];
+document.getElementById('question').textContent=item[0];
+document.getElementById('feedback').textContent='';
+document.getElementById('answers').innerHTML=item[1].map((x,i)=>
+'<button style="display:block;width:100%;margin:7px 0" onclick="checkAnswer('+i+')">'+x+'</button>'
+).join('');
+}
+
+function checkAnswer(i){
+document.getElementById('feedback').textContent=
+i===questions[q][2]?'إجابة صحيحة! أحسنت 👏':'حاول مرة أخرى!';
+}
+
+function nextQuestion(){
+q=(q+1)%questions.length;
+showQuestion();
+}
+
+render();
+showClock();
+showQuestion();
+</script>
+</body>
+</html>
+
