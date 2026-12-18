@@ -3,243 +3,130 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#091321">
 <title>My English Journey</title>
 <style>
-:root {
-  --navy:#142c46;
-  --green:#3ca772;
-  --bg:#f2f5fa;
-  --ink:#18314c;
-  --white:#fff;
-}
+:root{--bg:#091321;--panel:#122239;--gold:#d9b568;--gold2:#f0d99c;--text:#f4f1e9;--muted:#b9c5d4}
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font-family:Arial,Tahoma,sans-serif;
-}
-header{
-  background:linear-gradient(130deg,#10253d,#1e4966);
-  color:white;
-  padding:25px 16px;
-  text-align:center;
-}
-header h1{direction:ltr}
-main{max-width:900px;margin:auto;padding:15px}
-nav{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
-  margin:15px 0;
-}
-button{
-  border:0;
-  border-radius:10px;
-  padding:12px;
-  cursor:pointer;
-  font-size:15px;
-}
-nav button{background:white;color:var(--ink)}
-nav button.active,.primary{
-  background:var(--navy);
-  color:white;
-}
-.panel{
-  background:white;
-  padding:18px;
-  margin:12px 0;
-  border-radius:15px;
-}
-.page{display:none}
-.page.active{display:block}
-input{
-  width:100%;
-  padding:12px;
-  border:1px solid #ddd;
-  border-radius:9px;
-  margin:8px 0;
-}
-.english{
-  direction:ltr;
-  text-align:left;
-  font-size:23px;
-  font-weight:bold;
-  color:var(--navy);
-}
-.story-en{
-  direction:ltr;
-  text-align:left;
-  line-height:1.8;
-}
-.translation{
-  background:#f2f5fa;
-  padding:12px;
-  border-radius:10px;
-  margin-top:10px;
-}
-.clock{
-  font-size:65px;
-  text-align:center;
-  direction:ltr;
-  font-weight:bold;
-}
-.option{
-  display:block;
-  width:100%;
-  margin:8px 0;
-  background:#f2f5fa;
-  text-align:right;
-}
-.correct{background:#d9f5e3}
-.wrong{background:#ffe0e0}
-.stat{
-  display:inline-block;
-  background:white;
-  padding:12px;
-  border-radius:10px;
-  margin:4px;
-}
-@media(min-width:650px){
-  nav{grid-template-columns:repeat(7,1fr)}
-}
+body{margin:0;background:radial-gradient(ellipse at top,#1b3452,#091321 70%);color:var(--text);font-family:Arial,Tahoma,sans-serif}
+header{text-align:center;padding:24px;background:linear-gradient(130deg,#0b1728,#1b3452);border-bottom:1px solid #655333}
+header h1{direction:ltr;color:var(--gold2)}
+main{max-width:950px;margin:auto;padding:14px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:15px 0}
+button{border:1px solid #354b66;border-radius:10px;padding:12px;background:#1b304b;color:var(--text);font-size:14px;cursor:pointer}
+button.active,.primary{background:linear-gradient(135deg,#e6c77e,#b88b3d);color:#142238;font-weight:bold}
+.panel,.card{background:var(--panel);border:1px solid #30445e;border-radius:15px;padding:17px;margin:12px 0}
+.page{display:none}.page.active{display:block}
+input,select{width:100%;padding:12px;margin:7px 0;background:#0b1728;color:white;border:1px solid #435875;border-radius:9px}
+.english{direction:ltr;text-align:left;color:var(--gold2);font-size:20px;line-height:1.7}
+.translation{background:#1a2d46;padding:12px;border-radius:9px;line-height:1.8}
+.muted,small{color:var(--muted)}
+.stat{display:inline-block;background:#172a43;padding:10px;border-radius:9px;margin:4px}
+h2,h3{color:var(--gold2)}
+a{color:var(--gold2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.source{background:#0e1c2e;padding:14px;border:1px solid #354b66;border-radius:12px}
+.source p{line-height:1.6;color:var(--muted)}
+.quiz-option{display:block;width:100%;text-align:left;direction:ltr;margin:8px 0}
+.bar-chart{display:flex;align-items:end;justify-content:space-around;height:140px;gap:7px}
+.bar-item{display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:5px;flex:1}
+.bar{width:70%;max-width:30px;background:linear-gradient(#f0d99c,#b88b3d);border-radius:6px 6px 0 0}
+.clock{font-size:55px;text-align:center;color:var(--gold2);direction:ltr}
+@media(max-width:420px){nav{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
-
 <header>
-  <h1>My English Journey</h1>
-  <h2>رحلتي في تعلم الإنجليزية</h2>
-  <p>Intermediate Level • المستوى المتوسط</p>
-  <p>Learn a little every day</p>
+<h1>My English Journey</h1>
+<h2>رحلتي في تعلم الإنجليزية</h2>
+<p>Intermediate English · B1</p>
 </header>
-
 <main>
-
 <div class="panel">
-  <div class="stat">📚 الكلمات: <b id="wordsCount">0</b></div>
-  <div class="stat">⏱️ الدقائق: <b id="minutesCount">0</b></div>
-  <div class="stat">🎯 الاختبارات: <b id="testsCount">0</b></div>
+<div class="stat">📚 الكلمات: <b id="wordsCount">0</b></div>
+<div class="stat">⏱️ الدقائق: <b id="minutesCount">0</b></div>
+<div class="stat">🎯 الاختبارات: <b id="testsCount">0</b></div>
 </div>
-
 <nav>
-<button class="active" onclick="showPage('home',this)">الرئيسية</button>
-<button onclick="showPage('words',this)">الكلمات</button>
-<button onclick="showPage('stories',this)">القصص</button>
-<button onclick="showPage('grammar',this)">القواعد</button>
-<button onclick="showPage('timer',this)">المؤقت</button>
-<button onclick="showPage('quiz',this)">الاختبارات</button>
-<button onclick="showPage('progress',this)">التقدم</button>
+<button class="active" onclick="page('home',this)">الرئيسية</button>
+<button onclick="page('words',this)">الكلمات</button>
+<button onclick="page('stories',this)">القصص</button>
+<button onclick="page('grammar',this)">القواعد</button>
+<button onclick="page('timer',this)">المؤقت</button>
+<button onclick="page('quiz',this)">الاختبارات</button>
+<button onclick="page('progress',this)">التقدم</button>
+<button onclick="page('listening',this)">🎧 الاستماع</button>
 </nav>
 
 <section id="home" class="page active">
 <div class="panel">
-<h2>مرحبًا بك في رحلتك 👋</h2>
-<p>اختر القسم الذي تريد البدء به.</p>
-<h3>🎧 Listening & Pronunciation</h3>
+<h2>Welcome to your English Journey!</h2>
+<p>تعلّم الإنجليزية خطوة بخطوة. خصص وقتًا يوميًا للاستماع والقراءة والممارسة.</p>
+<h3>Pronunciation</h3>
 <input id="speechText" value="Practice makes progress." dir="ltr">
-<button class="primary" onclick="speak()">🔊 استمع للنطق</button>
-<button onclick="recognize()">🎙️ اختبر نطقك</button>
-<p id="speechResult"></p>
+<button class="primary" onclick="speak(document.getElementById('speechText').value,'en-US')">🔊 نطق أمريكي</button>
+<button onclick="speak(document.getElementById('speechText').value,'en-GB')">🔊 نطق بريطاني</button>
 </div>
 </section>
 
 <section id="words" class="page">
 <div class="panel">
-<h2>📚 الكلمات اليومية</h2>
+<h2>Daily Vocabulary</h2>
 <div id="wordList"></div>
-<h3>أضف كلمة جديدة</h3>
+<h3>إضافة كلمة</h3>
 <input id="newWord" placeholder="English word" dir="ltr">
 <input id="newMeaning" placeholder="المعنى بالعربية">
 <input id="newExample" placeholder="Example sentence" dir="ltr">
-<button class="primary" onclick="addWord()">إضافة كلمة</button>
+<button class="primary" onclick="addWord()">إضافة وحفظ</button>
 </div>
 </section>
 
 <section id="stories" class="page">
 <div class="panel">
-<h2>📖 A New Opportunity</h2>
-<p class="story-en">
-Mona wanted to improve her English.
-Every morning, she read one short article
-and wrote five new words in her notebook.
-At first, it was difficult, but she did not
-give up. After three months, she felt more
-confident.
-</p>
-<div class="translation">
-<b>الترجمة:</b>
-أرادت منى تحسين لغتها الإنجليزية.
-كل صباح كانت تقرأ مقالًا قصيرًا
-وتكتب خمس كلمات جديدة في دفترها.
-في البداية كان الأمر صعبًا لكنها لم تستسلم.
-وبعد ثلاثة أشهر أصبحت أكثر ثقة.
+<h2>A New Opportunity</h2>
+<p class="english">Mona wanted to improve her English. Every morning, she read one short article and learned five new words. At first, it was difficult, but she did not give up. After three months, she felt more confident.</p>
+<div class="translation">أرادت منى تحسين لغتها الإنجليزية. كل صباح كانت تقرأ مقالًا قصيرًا وتتعلم خمس كلمات جديدة. في البداية كان الأمر صعبًا، لكنها لم تستسلم. وبعد ثلاثة أشهر أصبحت أكثر ثقة.</div>
+<button onclick="speak('Mona wanted to improve her English. Every morning, she read one short article and learned five new words.','en-US')">استمع للقصة</button>
 </div>
-<button onclick="speakText('Mona wanted to improve her English. Every morning, she read one short article.')">🔊 استمع للقصة</button>
-</div>
-
 <div class="panel">
-<h2>📖 Learning from Mistakes</h2>
-<p class="story-en">
-Sara made a mistake during her presentation.
-She felt embarrassed, but her manager
-encouraged her to continue.
-She learned that mistakes are part
-of the learning process.
-</p>
-<div class="translation">
-تعلمت سارة أن الأخطاء جزء من عملية التعلم.
-</div>
-<button onclick="speakText('Sara made a mistake during her presentation.')">🔊 استمع للقصة</button>
+<h2>Learning from Mistakes</h2>
+<p class="english">Sara made a mistake during her presentation. She felt embarrassed, but her manager encouraged her to continue. She learned that mistakes are part of the learning process.</p>
+<div class="translation">ارتكبت سارة خطأ أثناء عرضها، وشعرت بالإحراج، لكن مديرها شجعها على الاستمرار. وتعلمت أن الأخطاء جزء من عملية التعلم.</div>
+<button onclick="speak('Sara made a mistake during her presentation. She felt embarrassed, but her manager encouraged her to continue.','en-GB')">استمع للقصة</button>
 </div>
 </section>
 
 <section id="grammar" class="page">
-<div class="panel">
-<h2>✍️ Grammar</h2>
-<h3>1. Present Perfect</h3>
-<p>Subject + have/has + Past Participle</p>
-<p dir="ltr">I have finished my homework.</p>
+<div class="panel"><h2>Grammar</h2>
+<h3>Present Perfect</h3>
+<p class="english">I have finished my homework.</p>
 <p>لقد أنهيت واجبي.</p>
-</div>
-
-<div class="panel">
-<h3>2. First Conditional</h3>
-<p>If + Present Simple, Will + Verb</p>
-<p dir="ltr">If I study, I will pass the exam.</p>
+<h3>First Conditional</h3>
+<p class="english">If I study, I will pass the exam.</p>
 <p>إذا ذاكرت فسوف أنجح في الامتحان.</p>
-</div>
-
-<div class="panel">
-<h3>3. Comparatives</h3>
-<p dir="ltr">This book is cheaper than that one.</p>
+<h3>Comparatives</h3>
+<p class="english">This book is cheaper than that one.</p>
 <p>هذا الكتاب أرخص من ذاك.</p>
-</div>
-
-<div class="panel">
-<h3>4. Modal Verbs</h3>
-<p dir="ltr">Should = نصيحة</p>
-<p dir="ltr">Must = ضرورة</p>
-<p dir="ltr">Might = احتمال</p>
+<h3>Modal Verbs</h3>
+<p class="english">Should = Advice | Must = Necessity | Might = Possibility</p>
 </div>
 </section>
 
 <section id="timer" class="page">
 <div class="panel">
-<h2>⏱️ Study Timer</h2>
+<h2>Study Timer</h2>
 <div class="clock" id="clock">25:00</div>
-<input id="duration" type="number" value="25" min="1">
+<input id="duration" type="number" min="1" value="25">
 <button class="primary" onclick="startTimer()">ابدأ</button>
 <button onclick="pauseTimer()">إيقاف مؤقت</button>
 <button onclick="resetTimer()">إعادة</button>
-<p id="timerStatus">ابدأ جلسة الدراسة.</p>
 </div>
 </section>
 
 <section id="quiz" class="page">
 <div class="panel">
-<h2>🎯 English Quiz</h2>
+<h2>English Quiz</h2>
 <h3 id="question"></h3>
 <div id="options"></div>
 <p id="feedback"></p>
@@ -250,47 +137,138 @@ of the learning process.
 
 <section id="progress" class="page">
 <div class="panel">
-<h2>📈 My Progress</h2>
+<h2>My Progress</h2>
 <p>الكلمات المحفوظة: <b id="pWords">0</b></p>
 <p>دقائق الدراسة: <b id="pMinutes">0</b></p>
 <p>الاختبارات المكتملة: <b id="pTests">0</b></p>
-<button onclick="exportProgress()">تنزيل بياناتي</button>
+<h3>تقدم الاستماع الأسبوعي</h3>
+<div id="progressBars" class="bar-chart"></div>
+<button onclick="exportData()">تنزيل نسخة احتياطية</button>
 </div>
 </section>
 
+<section id="listening" class="page">
+<div class="panel">
+<span>🎧 LISTENING PRO · B1 → B2</span>
+<h2>Listening Studio</h2>
+<p>استمع إلى متحدثين حقيقيين باللهجتين الأمريكية والبريطانية. افتح المصادر الأصلية، ثم ارجع إلى البرنامج لتدريبك واختباراتك.</p>
+<div class="stat">دقائق الاستماع: <b id="listenMinutes">0</b></div>
+<div class="stat">متوسط الفهم: <b id="listenAverage">—</b></div>
+<div class="stat">الجلسات: <b id="listenSessions">0</b></div>
+</div>
+
+<div class="card">
+<h3>📚 مكتبة البودكاست الحقيقي</h3>
+<p class="muted">التسجيلات هنا أصلية من المواقع الرسمية، وليست أصواتًا مولدة بالذكاء الاصطناعي.</p>
+<div class="grid">
+<div class="source">
+<span>🇺🇸 AMERICAN · B1</span>
+<h3>VOA – Let's Learn English</h3>
+<p>دروس أمريكية ومواقف يومية مع تسجيلات ونصوص.</p>
+<a href="https://learningenglish.voanews.com/p/8321.html" target="_blank">افتح مكتبة VOA ↗</a>
+</div>
+<div class="source">
+<span>🇺🇸 AMERICAN · B1–B2</span>
+<h3>VOA – Everyday Grammar</h3>
+<p>مقاطع استماع قصيرة وشرح للتعبيرات والتراكيب.</p>
+<a href="https://learningenglish.voanews.com/z/952" target="_blank">افتح الدروس ↗</a>
+</div>
+<div class="source">
+<span>🇬🇧 BRITISH · B1</span>
+<h3>British Council Podcasts</h3>
+<p>محادثات بريطانية مع نصوص وتمارين للفهم.</p>
+<a href="https://learnenglish.britishcouncil.org/free-resources/general/audio-series/podcasts" target="_blank">استمع للحلقات ↗</a>
+</div>
+<div class="source">
+<span>🇬🇧 BRITISH · B1–B2</span>
+<h3>BBC 6 Minute English</h3>
+<p>بودكاست قصير بموضوعات متنوعة ومفردات جديدة.</p>
+<a href="https://www.bbc.co.uk/learningenglish/english/features/6-minute-english" target="_blank">افتح BBC ↗</a>
+</div>
+<div class="source">
+<span>🌍 MIXED ACCENTS · B1</span>
+<h3>ELLLO</h3>
+<p>مقابلات مع متحدثين من بلدان ولهجات مختلفة.</p>
+<a href="https://elllo.org/" target="_blank">افتح ELLLO ↗</a>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h3>🧠 Listening Practice</h3>
+<select id="practiceSelect" onchange="loadPractice()">
+<option value="0">American English – A Busy Morning</option>
+<option value="1">British English – A Weekend in London</option>
+</select>
+<p class="english" id="practiceTitle"></p>
+<p class="muted">استمع أولًا دون قراءة النص، ثم أجب عن الأسئلة.</p>
+<button class="primary" onclick="playPractice()">🔊 تشغيل الاستماع</button>
+<button onclick="toggleText()">إظهار / إخفاء النص</button>
+<div id="practiceText" class="translation" style="display:none;direction:ltr;text-align:left"></div>
+<div id="practiceQuestions"></div>
+<p id="practiceFeedback"></p>
+<button class="primary" onclick="checkPractice()">تصحيح الإجابات</button>
+<button onclick="loadPractice()">إعادة التدريب</button>
+</div>
+
+<div class="card">
+<h3>⏱️ جلسة الاستماع</h3>
+<div class="clock" id="listenClock">00:00</div>
+<button class="primary" id="listenStart" onclick="startListen()">ابدأ الجلسة</button>
+<button id="listenStop" onclick="stopListen()" disabled>إنهاء وحفظ</button>
+<p id="listenStatus" class="muted">ابدأ المؤقت أثناء الاستماع وأوقفه عند الانتهاء.</p>
+</div>
+
+<div class="card">
+<h3>📊 المتابعة الأسبوعية</h3>
+<div id="listenBars" class="bar-chart"></div>
+<p id="weekSummary" class="muted"></p>
+<h3>آخر الجلسات</h3>
+<div id="history"></div>
+</div>
+
+<div class="card">
+<h3>🎙️ نطق مساعد بالذكاء الاصطناعي</h3>
+<p class="muted">هذا صوت الجهاز الاصطناعي للتدريب فقط، وليس صوت البودكاست الأصلي.</p>
+<p class="english">I usually listen to podcasts while I travel to work.</p>
+<button onclick="speak('I usually listen to podcasts while I travel to work.','en-US')">صوت أمريكي</button>
+<button onclick="speak('I usually listen to podcasts while I travel to work.','en-GB')">صوت بريطاني</button>
+</div>
+</section>
 </main>
 
 <script>
-let data = JSON.parse(localStorage.getItem("journey") || "{}");
-
-data.saved = data.saved || [];
-data.custom = data.custom || [];
-data.minutes = data.minutes || 0;
-data.tests = data.tests || 0;
+const KEY="journey";
+let data={};
+try{data=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+data.saved=data.saved||[];
+data.custom=data.custom||[];
+data.minutes=Number(data.minutes)||0;
+data.tests=Number(data.tests)||0;
+data.listenMinutes=Number(data.listenMinutes)||0;
+data.listenSessions=Number(data.listenSessions)||0;
+data.listenToday=data.listenToday||[];
+data.listenHistory=data.listenHistory||[];
+data.listenScores=data.listenScores||[];
 
 function save(){
-  localStorage.setItem("journey",JSON.stringify(data));
-  updateStats();
+ localStorage.setItem(KEY,JSON.stringify(data));
+ updateStats();
+ renderListening();
 }
-
-function updateStats(){
-  document.getElementById("wordsCount").textContent=data.saved.length;
-  document.getElementById("minutesCount").textContent=data.minutes;
-  document.getElementById("testsCount").textContent=data.tests;
-  document.getElementById("pWords").textContent=data.saved.length;
-  document.getElementById("pMinutes").textContent=data.minutes;
-  document.getElementById("pTests").textContent=data.tests;
+function page(id,b){
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+ b.classList.add("active");
 }
-
-function showPage(id,button){
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
-  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-  button.classList.add("active");
-  updateStats();
+function speak(t,lang){
+ if(!speechSynthesis)return;
+ speechSynthesis.cancel();
+ let u=new SpeechSynthesisUtterance(t);
+ u.lang=lang;u.rate=.88;speechSynthesis.speak(u);
 }
-
-let words=[
+const baseWords=[
 ["achieve","يحقق","You can achieve your goals."],
 ["improve","يطور","I want to improve my English."],
 ["confident","واثق","She feels confident."],
@@ -302,100 +280,34 @@ let words=[
 ["solution","حل","Find a solution."],
 ["although","على الرغم من","Although it was difficult."]
 ];
-
 function renderWords(){
-  let all=[...words,...data.custom];
-  document.getElementById("wordList").innerHTML=all.map(w=>`
-    <div class="panel">
-      <div class="english">${w[0]}</div>
-      <p>${w[1]}</p>
-      <p dir="ltr">${w[2]}</p>
-      <button onclick="speakText('${w[0]}')">🔊</button>
-      <button onclick="saveWord('${w[0]}')">
-      ${data.saved.includes(w[0])?"✓ محفوظة":"حفظ الكلمة"}
-      </button>
-    </div>
-  `).join("");
+ let all=[...baseWords,...data.custom];
+ document.getElementById("wordList").innerHTML=all.map((w,i)=>
+ `<div class="card"><p class="english">${safe(w[0])}</p><p>${safe(w[1])}</p><p dir="ltr">${safe(w[2]||"")}</p><button onclick="speak('${String(w[0]).replace(/'/g,"\\'")}','en-US')">🔊</button><button onclick="saveWord('${String(w[0]).replace(/'/g,"\\'")}')">${data.saved.includes(w[0])?"✓ محفوظة":"حفظ الكلمة"}</button></div>`).join("");
 }
-
-function saveWord(word){
-  if(!data.saved.includes(word))data.saved.push(word);
-  save();
-  renderWords();
-}
-
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function saveWord(w){if(!data.saved.includes(w))data.saved.push(w);save();renderWords()}
 function addWord(){
-  let w=document.getElementById("newWord").value.trim();
-  let m=document.getElementById("newMeaning").value.trim();
-  let e=document.getElementById("newExample").value.trim();
-  if(!w||!m)return alert("أدخل الكلمة ومعناها");
-  data.custom.push([w,m,e]);
-  save();
-  renderWords();
+ let w=newWord.value.trim(),m=newMeaning.value.trim(),e=newExample.value.trim();
+ if(!w||!m)return alert("أدخل الكلمة ومعناها");
+ data.custom.push([w,m,e]);save();renderWords();
+ newWord.value="";newMeaning.value="";newExample.value="";
 }
-
-function speakText(text){
-  if(!window.speechSynthesis)return alert("النطق غير مدعوم");
-  let speech=new SpeechSynthesisUtterance(text);
-  speech.lang="en-US";
-  speech.rate=.9;
-  speechSynthesis.speak(speech);
+function updateStats(){
+ wordsCount.textContent=data.saved.length;minutesCount.textContent=data.minutes;
+ testsCount.textContent=data.tests;pWords.textContent=data.saved.length;
+ pMinutes.textContent=data.minutes;pTests.textContent=data.tests;
 }
-
-function speak(){
-  speakText(document.getElementById("speechText").value);
-}
-
-function recognize(){
-  let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR)return alert("التعرف على الصوت غير متاح في المتصفح");
-  let r=new SR();
-  r.lang="en-US";
-  r.onresult=e=>{
-    document.getElementById("speechResult").textContent=e.results[0][0].transcript;
-  };
-  r.start();
-}
-
-let duration=1500,remaining=1500,interval=null;
-
-function drawTimer(){
-  document.getElementById("clock").textContent=
-    String(Math.floor(remaining/60)).padStart(2,"0")+":"+
-    String(remaining%60).padStart(2,"0");
-}
-
+let remaining=1500,timer=null;
+function drawTimer(){clock.textContent=String(Math.floor(remaining/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0")}
 function startTimer(){
-  if(interval)return;
-  duration=Math.max(60,Number(document.getElementById("duration").value)*60);
-  if(remaining===1500)remaining=duration;
-  interval=setInterval(()=>{
-    remaining--;
-    drawTimer();
-    if(remaining<=0){
-      clearInterval(interval);
-      interval=null;
-      data.minutes+=Math.round(duration/60);
-      save();
-      alert("أحسنت! انتهت جلسة الدراسة.");
-      remaining=duration;
-      drawTimer();
-    }
-  },1000);
+ if(timer)return;
+ remaining=Math.max(60,Number(duration.value)*60);
+ timer=setInterval(()=>{remaining--;drawTimer();if(remaining<=0){pauseTimer();data.minutes+=Number(duration.value);save();alert("انتهت جلسة الدراسة!");resetTimer()}},1000);
 }
-
-function pauseTimer(){
-  clearInterval(interval);
-  interval=null;
-}
-
-function resetTimer(){
-  pauseTimer();
-  remaining=Math.max(60,Number(document.getElementById("duration").value)*60);
-  drawTimer();
-}
-
-let questions=[
+function pauseTimer(){clearInterval(timer);timer=null}
+function resetTimer(){pauseTimer();remaining=Math.max(60,Number(duration.value)*60);drawTimer()}
+const questions=[
 {q:"What does Achieve mean?",o:["يحقق","ينسى","يشتري"],a:0},
 {q:"She ___ finished her work.",o:["have","has","having"],a:1},
 {q:"If I study, I ___ pass.",o:["will","was","am"],a:0},
@@ -405,68 +317,84 @@ let questions=[
 {q:"Must means:",o:["احتمال","ضرورة","نصيحة"],a:1},
 {q:"Although shows:",o:["تضاد","إضافة","زمن"],a:0}
 ];
-
 let qi=0,score=0,answered=false;
-
 function renderQuiz(){
-  let q=questions[qi];
-  answered=false;
-  document.getElementById("question").textContent=q.q;
-  document.getElementById("feedback").textContent="";
-  document.getElementById("options").innerHTML=q.o.map((o,i)=>
-    `<button class="option" onclick="answer(${i},this)">${o}</button>`
-  ).join("");
+ let q=questions[qi];answered=false;question.textContent=q.q;feedback.textContent="";
+ options.innerHTML=q.o.map((x,i)=>`<button class="quiz-option" onclick="answer(${i},this)">${x}</button>`).join("");
 }
-
-function answer(i,button){
-  if(answered)return;
-  answered=true;
-  if(i===questions[qi].a){
-    score++;
-    button.classList.add("correct");
-    document.getElementById("feedback").textContent="إجابة صحيحة ✓";
-  }else{
-    button.classList.add("wrong");
-    document.getElementById("feedback").textContent=
-      "الإجابة الصحيحة: "+questions[qi].o[questions[qi].a];
-  }
+function answer(i,b){
+ if(answered)return;answered=true;
+ if(i===questions[qi].a){score++;b.style.borderColor="#78c6a3";feedback.textContent="إجابة صحيحة ✓"}
+ else{b.style.borderColor="#e58d8d";feedback.textContent="الإجابة الصحيحة: "+questions[qi].o[questions[qi].a]}
 }
-
 function nextQuestion(){
-  if(!answered)return alert("اختر إجابة أولًا");
-  qi++;
-  if(qi>=questions.length){
-    data.tests++;
-    save();
-    document.getElementById("question").textContent=
-      "نتيجتك: "+score+" / "+questions.length;
-    document.getElementById("options").innerHTML="";
-    document.getElementById("feedback").textContent="أحسنت! يمكنك إعادة الاختبار.";
-    document.getElementById("next").disabled=true;
-    return;
-  }
-  renderQuiz();
+ if(!answered)return alert("اختر إجابة أولًا");
+ qi++;
+ if(qi>=questions.length){data.tests++;save();question.textContent="نتيجتك: "+score+"/"+questions.length;options.innerHTML="";feedback.textContent="أحسنت!";next.disabled=true;return}
+ renderQuiz();
 }
-
-function restartQuiz(){
-  qi=0;
-  score=0;
-  document.getElementById("next").disabled=false;
-  renderQuiz();
+function restartQuiz(){qi=0;score=0;next.disabled=false;renderQuiz()}
+function exportData(){
+ let a=document.createElement("a"),blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ a.href=URL.createObjectURL(blob);a.download="My-English-Progress.json";a.click();
 }
-
-function exportProgress(){
-  let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-  let a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);
-  a.download="My-English-Progress.json";
-  a.click();
+const practices=[
+{title:"A Busy Morning",lang:"en-US",text:"Hi, I'm Alex. I usually leave home at seven thirty, but today I missed the bus. I called a taxi and arrived at work ten minutes late. My manager was understanding because the traffic was unusually heavy.",ar:"مرحبًا، أنا أليكس. عادةً أغادر المنزل في السابعة والنصف، لكن فاتتني الحافلة اليوم. طلبت سيارة أجرة ووصلت إلى العمل متأخرًا عشر دقائق. كان مديري متفهمًا بسبب الزحام.",q:[["What time does Alex usually leave home?",["6:30","7:30","8:30"],1,"يغادر أليكس في السابعة والنصف."],["Why was Alex late?",["He missed the bus","He woke up late","His car broke down"],0,"فاتته الحافلة."],["How did the manager react?",["Angry","Understanding","He cancelled work"],1,"كان المدير متفهمًا."]]},
+{title:"A Weekend in London",lang:"en-GB",text:"Last Saturday, Emily took the train into central London. She met her cousin near the station, and they walked along the river. It started raining, so they stopped at a small café for tea. They had a lovely afternoon and agreed to meet again next month.",ar:"يوم السبت الماضي، استقلت إميلي القطار إلى وسط لندن. قابلت ابنة عمها بالقرب من المحطة وتمشيا على طول النهر. بدأ المطر فتوقفا في مقهى صغير لتناول الشاي. قضيا وقتًا رائعًا واتفقا على اللقاء الشهر القادم.",q:[["How did Emily travel?",["Bus","Train","Car"],1,"استقلت القطار."],["Why did they stop?",["It rained","They were lost","The station closed"],0,"بدأ المطر."],["When will they meet?",["Next week","Tomorrow","Next month"],2,"الشهر القادم."]]}
+];
+let pi=0,submitted=false;
+function loadPractice(){
+ pi=Number(practiceSelect.value);submitted=false;
+ let p=practices[pi];practiceTitle.textContent=p.title;
+ practiceText.innerHTML="<p>"+safe(p.text)+"</p><p dir='rtl'>"+safe(p.ar)+"</p>";
+ practiceText.style.display="none";practiceFeedback.textContent="";
+ practiceQuestions.innerHTML=p.q.map((q,i)=>`<div class="card"><b>${q[0]}</b>${q[1].map((v,j)=>`<label style="display:block;direction:ltr;text-align:left;padding:7px"><input style="width:auto" type="radio" name="pq${i}" value="${j}"> ${v}</label>`).join("")}</div>`).join("");
 }
-
-renderWords();
-renderQuiz();
-drawTimer();
-updateStats();
+function playPractice(){let p=practices[pi];speak(p.text,p.lang)}
+function toggleText(){practiceText.style.display=practiceText.style.display==="none"?"block":"none"}
+function checkPractice(){
+ if(submitted)return;
+ let p=practices[pi],n=0,count=0;
+ p.q.forEach((q,i)=>{let v=document.querySelector('input[name="pq'+i+'"]:checked');if(v){count++;if(Number(v.value)===q[2])n++}});
+ if(count<p.q.length)return alert("أجب عن جميع الأسئلة أولًا.");
+ submitted=true;let pct=Math.round(n/p.q.length*100);
+ data.listenScores.push({date:today(),score:pct});
+ data.tests++;save();
+ practiceFeedback.textContent="النتيجة: "+n+"/"+p.q.length+" ("+pct+"%). "+p.q.map((q,i)=>(i+1)+") "+q[3]).join(" ");
+}
+function today(){return new Date().toISOString().slice(0,10)}
+let listenTimer=null,seconds=0;
+function startListen(){
+ if(listenTimer)return;
+ listenTimer=setInterval(()=>{seconds++;listenClock.textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0")},1000);
+ listenStart.disabled=true;listenStop.disabled=false;listenStatus.textContent="الجلسة جارية…";
+}
+function stopListen(){
+ if(!listenTimer)return;
+ clearInterval(listenTimer);listenTimer=null;
+ let mins=Math.max(1,Math.round(seconds/60)),d=today();
+ data.listenMinutes+=mins;data.minutes+=mins;data.listenSessions++;
+ data.listenToday.push({date:d,minutes:mins});
+ data.listenHistory.unshift({date:d,minutes:mins});
+ data.listenHistory=data.listenHistory.slice(0,30);
+ seconds=0;listenClock.textContent="00:00";listenStart.disabled=false;listenStop.disabled=true;
+ listenStatus.textContent="تم حفظ "+mins+" دقيقة.";save();
+}
+function renderListening(){
+ if(!document.getElementById("listenMinutes"))return;
+ listenMinutes.textContent=data.listenMinutes;listenSessions.textContent=data.listenSessions;
+ let avg=data.listenScores.length?Math.round(data.listenScores.reduce((s,x)=>s+x.score,0)/data.listenScores.length)+"%":"—";
+ listenAverage.textContent=avg;
+ let days=[];
+ for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let k=d.toISOString().slice(0,10),m=data.listenToday.filter(x=>x.date===k).reduce((s,x)=>s+x.minutes,0);days.push({day:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()],m})}
+ let max=Math.max(10,...days.map(x=>x.m));
+ let bars=days.map(x=>`<div class="bar-item"><small>${x.m}</small><div class="bar" style="height:${Math.max(3,x.m/max*85)}px"></div><small>${x.day}</small></div>`).join("");
+ listenBars.innerHTML=bars;progressBars.innerHTML=bars;
+ weekSummary.textContent="مجموع آخر 7 أيام: "+days.reduce((s,x)=>s+x.m,0)+" دقيقة. هدفك المقترح 140 دقيقة أسبوعيًا.";
+ history.innerHTML=data.listenHistory.slice(0,8).map(x=>`<p class="muted">${x.date} — ${x.minutes} دقيقة</p>`).join("")||"لا توجد جلسات بعد.";
+}
+function initialize(){renderWords();renderQuiz();drawTimer();loadPractice();updateStats();renderListening()}
+initialize();
 </script>
 </body>
 </html>
