@@ -3,250 +3,470 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My English Journey</title>
 <style>
+:root {
+  --navy:#142c46;
+  --green:#3ca772;
+  --bg:#f2f5fa;
+  --ink:#18314c;
+  --white:#fff;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#f2f5fa;color:#18314c;font-family:Arial,sans-serif}
-header{background:#142c46;color:white;text-align:center;padding:25px}
-header h1{color:#f3ca72;direction:ltr}
-main{max-width:750px;margin:auto;padding:14px}
-nav{display:flex;gap:6px;overflow:auto;padding:12px 0}
-button{border:0;border-radius:10px;padding:12px;background:#e3ebf4;color:#18314c;font-weight:bold;cursor:pointer}
-nav button.active,.primary{background:#142c46;color:white}
-.page{display:none}.page.active{display:block}
-.card{background:white;padding:17px;border-radius:15px;margin:12px 0;box-shadow:0 2px 8px #0001}
-.stat{font-size:28px;font-weight:bold;color:#245b88}
-.english{direction:ltr;text-align:left;background:#f1f5fa;padding:14px;border-radius:10px;line-height:1.8}
-.task{display:flex;gap:10px;padding:12px;border-bottom:1px solid #eee}
-input[type=text]{padding:12px;width:100%;border:1px solid #ddd;border-radius:9px;margin:7px 0}
-.timer{font-size:48px;text-align:center;direction:ltr;font-weight:bold}
-.small{color:#778596;font-size:13px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:Arial,Tahoma,sans-serif;
+}
+header{
+  background:linear-gradient(130deg,#10253d,#1e4966);
+  color:white;
+  padding:25px 16px;
+  text-align:center;
+}
+header h1{direction:ltr}
+main{max-width:900px;margin:auto;padding:15px}
+nav{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin:15px 0;
+}
+button{
+  border:0;
+  border-radius:10px;
+  padding:12px;
+  cursor:pointer;
+  font-size:15px;
+}
+nav button{background:white;color:var(--ink)}
+nav button.active,.primary{
+  background:var(--navy);
+  color:white;
+}
+.panel{
+  background:white;
+  padding:18px;
+  margin:12px 0;
+  border-radius:15px;
+}
+.page{display:none}
+.page.active{display:block}
+input{
+  width:100%;
+  padding:12px;
+  border:1px solid #ddd;
+  border-radius:9px;
+  margin:8px 0;
+}
+.english{
+  direction:ltr;
+  text-align:left;
+  font-size:23px;
+  font-weight:bold;
+  color:var(--navy);
+}
+.story-en{
+  direction:ltr;
+  text-align:left;
+  line-height:1.8;
+}
+.translation{
+  background:#f2f5fa;
+  padding:12px;
+  border-radius:10px;
+  margin-top:10px;
+}
+.clock{
+  font-size:65px;
+  text-align:center;
+  direction:ltr;
+  font-weight:bold;
+}
+.option{
+  display:block;
+  width:100%;
+  margin:8px 0;
+  background:#f2f5fa;
+  text-align:right;
+}
+.correct{background:#d9f5e3}
+.wrong{background:#ffe0e0}
+.stat{
+  display:inline-block;
+  background:white;
+  padding:12px;
+  border-radius:10px;
+  margin:4px;
+}
+@media(min-width:650px){
+  nav{grid-template-columns:repeat(7,1fr)}
+}
 </style>
 </head>
 <body>
+
 <header>
-<h1>My English Journey 🚀</h1>
-<p>رحلتك لتعلم الإنجليزية</p>
-<p>إنجازك اليومي: <b id="progress">0%</b></p>
+  <h1>My English Journey</h1>
+  <h2>رحلتي في تعلم الإنجليزية</h2>
+  <p>Intermediate Level • المستوى المتوسط</p>
+  <p>Learn a little every day</p>
 </header>
+
 <main>
+
+<div class="panel">
+  <div class="stat">📚 الكلمات: <b id="wordsCount">0</b></div>
+  <div class="stat">⏱️ الدقائق: <b id="minutesCount">0</b></div>
+  <div class="stat">🎯 الاختبارات: <b id="testsCount">0</b></div>
+</div>
+
 <nav>
-<button class="active" onclick="openTab('home',this)">الرئيسية</button>
-<button onclick="openTab('plan',this)">خطتي</button>
-<button onclick="openTab('stories',this)">القصص</button>
-<button onclick="openTab('words',this)">الكلمات</button>
-<button onclick="openTab('timer',this)">المؤقت</button>
-<button onclick="openTab('quiz',this)">الاختبار</button>
+<button class="active" onclick="showPage('home',this)">الرئيسية</button>
+<button onclick="showPage('words',this)">الكلمات</button>
+<button onclick="showPage('stories',this)">القصص</button>
+<button onclick="showPage('grammar',this)">القواعد</button>
+<button onclick="showPage('timer',this)">المؤقت</button>
+<button onclick="showPage('quiz',this)">الاختبارات</button>
+<button onclick="showPage('progress',this)">التقدم</button>
 </nav>
 
 <section id="home" class="page active">
-<div class="card">
-<h2>أهلاً بك! 👋</h2>
-<p>كل يوم خطوة جديدة نحو إتقان الإنجليزية.</p>
-<div class="stat" id="completed">0 / 4</div>
-<p class="small">المهام المكتملة اليوم</p>
-</div>
-<div class="card">
-<h3>إنجازاتك</h3>
-<p>الكلمات: <b id="wordCount">0</b></p>
-<p>وقت الدراسة: <b id="minutes">0</b> دقيقة</p>
-</div>
-<div class="card">
-<h3>نصيحة اليوم 💡</h3>
-<p>تعلم خمس كلمات واستخدم كل كلمة في جملة.</p>
-</div>
-</section>
-
-<section id="plan" class="page">
-<h2>خطة اليوم</h2>
-<div class="card" id="tasks"></div>
-</section>
-
-<section id="stories" class="page">
-<h2>قصص إنجليزية 📚</h2>
-<div class="card">
-<h3>A New Friend</h3>
-<div class="english">Tom is a new student. He feels nervous. Sam says, "Hello! Would you like to sit with me?" Tom smiles. They become good friends.</div>
-<button onclick="translation('t1')">الترجمة العربية</button>
-<p id="t1" hidden>توم طالب جديد ويشعر بالتوتر. يقول سام: مرحباً، هل ترغب في الجلوس معي؟ يبتسم توم ويصبحان صديقين.</p>
-<p class="small">Student = طالب | Friend = صديق | Nervous = متوتر</p>
-</div>
-<div class="card">
-<h3>The Little Cat</h3>
-<div class="english">Sara sees a small cat in the garden. The cat is hungry. Sara gives it some milk. The cat is happy and plays with her.</div>
-<button onclick="translation('t2')">الترجمة العربية</button>
-<p id="t2" hidden>ترى سارة قطة صغيرة في الحديقة. القطة جائعة. تعطيها سارة بعض الحليب. تفرح القطة وتلعب معها.</p>
-<p class="small">Garden = حديقة | Hungry = جائع | Milk = حليب</p>
-</div>
-<div class="card">
-<h3>My Daily Routine</h3>
-<div class="english">I wake up at seven every morning. I eat breakfast and go to work. In the evening, I read a book and learn English.</div>
-<button onclick="translation('t3')">الترجمة العربية</button>
-<p id="t3" hidden>أستيقظ الساعة السابعة كل صباح. أتناول الإفطار وأذهب للعمل. في المساء أقرأ كتاباً وأتعلم الإنجليزية.</p>
-<p class="small">Morning = صباح | Evening = مساء | Learn = يتعلم</p>
+<div class="panel">
+<h2>مرحبًا بك في رحلتك 👋</h2>
+<p>اختر القسم الذي تريد البدء به.</p>
+<h3>🎧 Listening & Pronunciation</h3>
+<input id="speechText" value="Practice makes progress." dir="ltr">
+<button class="primary" onclick="speak()">🔊 استمع للنطق</button>
+<button onclick="recognize()">🎙️ اختبر نطقك</button>
+<p id="speechResult"></p>
 </div>
 </section>
 
 <section id="words" class="page">
-<h2>دفتر الكلمات 📝</h2>
-<div class="card">
-<input type="text" id="word" placeholder="English word" dir="ltr">
-<input type="text" id="meaning" placeholder="المعنى بالعربية">
+<div class="panel">
+<h2>📚 الكلمات اليومية</h2>
+<div id="wordList"></div>
+<h3>أضف كلمة جديدة</h3>
+<input id="newWord" placeholder="English word" dir="ltr">
+<input id="newMeaning" placeholder="المعنى بالعربية">
+<input id="newExample" placeholder="Example sentence" dir="ltr">
 <button class="primary" onclick="addWord()">إضافة كلمة</button>
 </div>
-<div id="wordList"></div>
+</section>
+
+<section id="stories" class="page">
+<div class="panel">
+<h2>📖 A New Opportunity</h2>
+<p class="story-en">
+Mona wanted to improve her English.
+Every morning, she read one short article
+and wrote five new words in her notebook.
+At first, it was difficult, but she did not
+give up. After three months, she felt more
+confident.
+</p>
+<div class="translation">
+<b>الترجمة:</b>
+أرادت منى تحسين لغتها الإنجليزية.
+كل صباح كانت تقرأ مقالًا قصيرًا
+وتكتب خمس كلمات جديدة في دفترها.
+في البداية كان الأمر صعبًا لكنها لم تستسلم.
+وبعد ثلاثة أشهر أصبحت أكثر ثقة.
+</div>
+<button onclick="speakText('Mona wanted to improve her English. Every morning, she read one short article.')">🔊 استمع للقصة</button>
+</div>
+
+<div class="panel">
+<h2>📖 Learning from Mistakes</h2>
+<p class="story-en">
+Sara made a mistake during her presentation.
+She felt embarrassed, but her manager
+encouraged her to continue.
+She learned that mistakes are part
+of the learning process.
+</p>
+<div class="translation">
+تعلمت سارة أن الأخطاء جزء من عملية التعلم.
+</div>
+<button onclick="speakText('Sara made a mistake during her presentation.')">🔊 استمع للقصة</button>
+</div>
+</section>
+
+<section id="grammar" class="page">
+<div class="panel">
+<h2>✍️ Grammar</h2>
+<h3>1. Present Perfect</h3>
+<p>Subject + have/has + Past Participle</p>
+<p dir="ltr">I have finished my homework.</p>
+<p>لقد أنهيت واجبي.</p>
+</div>
+
+<div class="panel">
+<h3>2. First Conditional</h3>
+<p>If + Present Simple, Will + Verb</p>
+<p dir="ltr">If I study, I will pass the exam.</p>
+<p>إذا ذاكرت فسوف أنجح في الامتحان.</p>
+</div>
+
+<div class="panel">
+<h3>3. Comparatives</h3>
+<p dir="ltr">This book is cheaper than that one.</p>
+<p>هذا الكتاب أرخص من ذاك.</p>
+</div>
+
+<div class="panel">
+<h3>4. Modal Verbs</h3>
+<p dir="ltr">Should = نصيحة</p>
+<p dir="ltr">Must = ضرورة</p>
+<p dir="ltr">Might = احتمال</p>
+</div>
 </section>
 
 <section id="timer" class="page">
-<h2>مؤقت الدراسة ⏱️</h2>
-<div class="card">
-<div class="timer" id="clock">25:00</div>
+<div class="panel">
+<h2>⏱️ Study Timer</h2>
+<div class="clock" id="clock">25:00</div>
+<input id="duration" type="number" value="25" min="1">
 <button class="primary" onclick="startTimer()">ابدأ</button>
-<button onclick="pauseTimer()">إيقاف</button>
+<button onclick="pauseTimer()">إيقاف مؤقت</button>
 <button onclick="resetTimer()">إعادة</button>
-<p class="small">جلسة تركيز مدتها 25 دقيقة</p>
+<p id="timerStatus">ابدأ جلسة الدراسة.</p>
 </div>
 </section>
 
 <section id="quiz" class="page">
-<h2>اختبر نفسك 🧠</h2>
-<div class="card">
+<div class="panel">
+<h2>🎯 English Quiz</h2>
 <h3 id="question"></h3>
-<div id="answers"></div>
+<div id="options"></div>
 <p id="feedback"></p>
-<button class="primary" onclick="nextQuestion()">السؤال التالي</button>
+<button class="primary" onclick="nextQuestion()" id="next">السؤال التالي</button>
+<button onclick="restartQuiz()">إعادة الاختبار</button>
 </div>
 </section>
+
+<section id="progress" class="page">
+<div class="panel">
+<h2>📈 My Progress</h2>
+<p>الكلمات المحفوظة: <b id="pWords">0</b></p>
+<p>دقائق الدراسة: <b id="pMinutes">0</b></p>
+<p>الاختبارات المكتملة: <b id="pTests">0</b></p>
+<button onclick="exportProgress()">تنزيل بياناتي</button>
+</div>
+</section>
+
 </main>
 
 <script>
-let data={};
-try{data=JSON.parse(localStorage.getItem('myJourney')||'{}')}catch(e){}
-data.days=data.days||{};
-data.words=data.words||[];
-let today=new Date().toLocaleDateString('en-CA');
-if(!data.days[today])data.days[today]={tasks:[false,false,false,false],minutes:0};
-let d=data.days[today];
+let data = JSON.parse(localStorage.getItem("journey") || "{}");
 
-let labels=['حفظ 5 كلمات جديدة','قراءة قصة إنجليزية','الاستماع 10 دقائق','مراجعة الكلمات والنطق'];
+data.saved = data.saved || [];
+data.custom = data.custom || [];
+data.minutes = data.minutes || 0;
+data.tests = data.tests || 0;
 
 function save(){
-localStorage.setItem('myJourney',JSON.stringify(data));
-render();
+  localStorage.setItem("journey",JSON.stringify(data));
+  updateStats();
 }
 
-function render(){
-let n=d.tasks.filter(Boolean).length;
-document.getElementById('completed').textContent=n+' / 4';
-document.getElementById('progress').textContent=Math.round(n*25)+'%';
-document.getElementById('minutes').textContent=d.minutes;
-document.getElementById('wordCount').textContent=data.words.length;
-document.getElementById('tasks').innerHTML=labels.map((x,i)=>
-'<label class="task"><input type="checkbox" '+(d.tasks[i]?'checked':'')+' onchange="d.tasks['+i+']=this.checked;save()">'+x+'</label>'
-).join('');
-document.getElementById('wordList').innerHTML=data.words.map((x,i)=>
-'<div class="card"><b dir="ltr">'+safe(x.w)+'</b><p>'+safe(x.m)+'</p><button onclick="deleteWord('+i+')">حذف</button></div>'
-).join('');
+function updateStats(){
+  document.getElementById("wordsCount").textContent=data.saved.length;
+  document.getElementById("minutesCount").textContent=data.minutes;
+  document.getElementById("testsCount").textContent=data.tests;
+  document.getElementById("pWords").textContent=data.saved.length;
+  document.getElementById("pMinutes").textContent=data.minutes;
+  document.getElementById("pTests").textContent=data.tests;
 }
 
-function safe(s){
-return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function showPage(id,button){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  updateStats();
 }
 
-function openTab(id,b){
-document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
-b.classList.add('active');
+let words=[
+["achieve","يحقق","You can achieve your goals."],
+["improve","يطور","I want to improve my English."],
+["confident","واثق","She feels confident."],
+["opportunity","فرصة","This is a great opportunity."],
+["challenge","تحدي","Learning is a challenge."],
+["decision","قرار","It was a difficult decision."],
+["experience","خبرة","I have experience."],
+["environment","بيئة","A good environment helps."],
+["solution","حل","Find a solution."],
+["although","على الرغم من","Although it was difficult."]
+];
+
+function renderWords(){
+  let all=[...words,...data.custom];
+  document.getElementById("wordList").innerHTML=all.map(w=>`
+    <div class="panel">
+      <div class="english">${w[0]}</div>
+      <p>${w[1]}</p>
+      <p dir="ltr">${w[2]}</p>
+      <button onclick="speakText('${w[0]}')">🔊</button>
+      <button onclick="saveWord('${w[0]}')">
+      ${data.saved.includes(w[0])?"✓ محفوظة":"حفظ الكلمة"}
+      </button>
+    </div>
+  `).join("");
 }
 
-function translation(id){
-let p=document.getElementById(id);
-p.hidden=!p.hidden;
+function saveWord(word){
+  if(!data.saved.includes(word))data.saved.push(word);
+  save();
+  renderWords();
 }
 
 function addWord(){
-let w=document.getElementById('word').value.trim();
-let m=document.getElementById('meaning').value.trim();
-if(!w||!m){alert('اكتب الكلمة ومعناها');return}
-data.words.push({w,m});
-document.getElementById('word').value='';
-document.getElementById('meaning').value='';
-save();
+  let w=document.getElementById("newWord").value.trim();
+  let m=document.getElementById("newMeaning").value.trim();
+  let e=document.getElementById("newExample").value.trim();
+  if(!w||!m)return alert("أدخل الكلمة ومعناها");
+  data.custom.push([w,m,e]);
+  save();
+  renderWords();
 }
 
-function deleteWord(i){
-data.words.splice(i,1);
-save();
+function speakText(text){
+  if(!window.speechSynthesis)return alert("النطق غير مدعوم");
+  let speech=new SpeechSynthesisUtterance(text);
+  speech.lang="en-US";
+  speech.rate=.9;
+  speechSynthesis.speak(speech);
 }
 
-let seconds=1500,interval=null;
-function showClock(){
-document.getElementById('clock').textContent=
-String(Math.floor(seconds/60)).padStart(2,'0')+':'+
-String(seconds%60).padStart(2,'0');
+function speak(){
+  speakText(document.getElementById("speechText").value);
+}
+
+function recognize(){
+  let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR)return alert("التعرف على الصوت غير متاح في المتصفح");
+  let r=new SR();
+  r.lang="en-US";
+  r.onresult=e=>{
+    document.getElementById("speechResult").textContent=e.results[0][0].transcript;
+  };
+  r.start();
+}
+
+let duration=1500,remaining=1500,interval=null;
+
+function drawTimer(){
+  document.getElementById("clock").textContent=
+    String(Math.floor(remaining/60)).padStart(2,"0")+":"+
+    String(remaining%60).padStart(2,"0");
 }
 
 function startTimer(){
-if(interval)return;
-interval=setInterval(()=>{
-seconds--;
-showClock();
-if(seconds<=0){
-pauseTimer();
-d.minutes+=25;
-seconds=1500;
-showClock();
-save();
-alert('رائع! أكملت جلسة 25 دقيقة 🎉');
-}
-},1000);
+  if(interval)return;
+  duration=Math.max(60,Number(document.getElementById("duration").value)*60);
+  if(remaining===1500)remaining=duration;
+  interval=setInterval(()=>{
+    remaining--;
+    drawTimer();
+    if(remaining<=0){
+      clearInterval(interval);
+      interval=null;
+      data.minutes+=Math.round(duration/60);
+      save();
+      alert("أحسنت! انتهت جلسة الدراسة.");
+      remaining=duration;
+      drawTimer();
+    }
+  },1000);
 }
 
 function pauseTimer(){
-clearInterval(interval);
-interval=null;
+  clearInterval(interval);
+  interval=null;
 }
 
 function resetTimer(){
-pauseTimer();
-seconds=1500;
-showClock();
+  pauseTimer();
+  remaining=Math.max(60,Number(document.getElementById("duration").value)*60);
+  drawTimer();
 }
 
-const questions=[
-['What does Happy mean?',['سعيد','حزين','غاضب'],0],
-['What is the plural of Book?',['Book','Books','Booking'],1],
-['Choose the correct sentence',['She go to school','She goes to school','She going school'],1],
-['Opposite of Easy?',['Difficult','Small','Early'],0],
-['Water means?',['ماء','طعام','هواء'],0]
+let questions=[
+{q:"What does Achieve mean?",o:["يحقق","ينسى","يشتري"],a:0},
+{q:"She ___ finished her work.",o:["have","has","having"],a:1},
+{q:"If I study, I ___ pass.",o:["will","was","am"],a:0},
+{q:"Opposite of Confident?",o:["Brave","Nervous","Happy"],a:1},
+{q:"Comparative of Easy?",o:["Easyer","More easy","Easier"],a:2},
+{q:"I have lived here ___ 2020.",o:["for","since","at"],a:1},
+{q:"Must means:",o:["احتمال","ضرورة","نصيحة"],a:1},
+{q:"Although shows:",o:["تضاد","إضافة","زمن"],a:0}
 ];
 
-let q=0;
-function showQuestion(){
-let item=questions[q];
-document.getElementById('question').textContent=item[0];
-document.getElementById('feedback').textContent='';
-document.getElementById('answers').innerHTML=item[1].map((x,i)=>
-'<button style="display:block;width:100%;margin:7px 0" onclick="checkAnswer('+i+')">'+x+'</button>'
-).join('');
+let qi=0,score=0,answered=false;
+
+function renderQuiz(){
+  let q=questions[qi];
+  answered=false;
+  document.getElementById("question").textContent=q.q;
+  document.getElementById("feedback").textContent="";
+  document.getElementById("options").innerHTML=q.o.map((o,i)=>
+    `<button class="option" onclick="answer(${i},this)">${o}</button>`
+  ).join("");
 }
 
-function checkAnswer(i){
-document.getElementById('feedback').textContent=
-i===questions[q][2]?'إجابة صحيحة! أحسنت 👏':'حاول مرة أخرى!';
+function answer(i,button){
+  if(answered)return;
+  answered=true;
+  if(i===questions[qi].a){
+    score++;
+    button.classList.add("correct");
+    document.getElementById("feedback").textContent="إجابة صحيحة ✓";
+  }else{
+    button.classList.add("wrong");
+    document.getElementById("feedback").textContent=
+      "الإجابة الصحيحة: "+questions[qi].o[questions[qi].a];
+  }
 }
 
 function nextQuestion(){
-q=(q+1)%questions.length;
-showQuestion();
+  if(!answered)return alert("اختر إجابة أولًا");
+  qi++;
+  if(qi>=questions.length){
+    data.tests++;
+    save();
+    document.getElementById("question").textContent=
+      "نتيجتك: "+score+" / "+questions.length;
+    document.getElementById("options").innerHTML="";
+    document.getElementById("feedback").textContent="أحسنت! يمكنك إعادة الاختبار.";
+    document.getElementById("next").disabled=true;
+    return;
+  }
+  renderQuiz();
 }
 
-render();
-showClock();
-showQuestion();
+function restartQuiz(){
+  qi=0;
+  score=0;
+  document.getElementById("next").disabled=false;
+  renderQuiz();
+}
+
+function exportProgress(){
+  let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  let a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="My-English-Progress.json";
+  a.click();
+}
+
+renderWords();
+renderQuiz();
+drawTimer();
+updateStats();
 </script>
 </body>
 </html>
-
